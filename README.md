@@ -1,5 +1,5 @@
-3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
+<H3>ENTER YOUR NAME:SHAFI AHMED  M S</H3>
+<H3>ENTER YOUR REGISTER NO.212225240143</H3>
 <H3>EX. NO.6</H3>
 <H3>DATE:</H3>
 <H1 ALIGN =CENTER>Heart attack prediction using MLP</H1>
@@ -17,11 +17,61 @@ Step 9:Evaluate the model's accuracy by comparing the predicted labels (y_pred) 
 Step 10:Print the accuracy of the model.<BR>
 Step 11:Plot the error convergence during training using plt.plot() and plt.show().<BR>
 <H3>Program: </H3>
-Insert your code here
 
+```
+import numpy as np
+import pandas as pd
+from sklearn.neural_network import MLPClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+import matplotlib.pyplot as plt
+
+# Load the dataset
+data = pd.read_csv('heart.csv')
+
+# Separate features and labels
+X = data.drop('target', axis=1)
+y = data['target']
+
+# Split the dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Normalize the feature data
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# Create and train the MLP model
+mlp = MLPClassifier(
+    hidden_layer_sizes=(10,),
+    max_iter=1000,
+    random_state=42
+)
+
+mlp.fit(X_train, y_train)
+
+# Make predictions
+y_pred = mlp.predict(X_test)
+
+# Evaluate the model
+accuracy = accuracy_score(y_test, y_pred)
+print("Accuracy:", accuracy)
+
+# Plot error convergence
+plt.plot(mlp.loss_curve_)
+plt.xlabel("Iterations")
+plt.ylabel("Loss")
+plt.title("Error Convergence")
+plt.show()
+
+```
 <H3>Output:</H3>
 
-Show your results here
+<img width="905" height="587" alt="image" src="https://github.com/user-attachments/assets/1d7b4a3d-4552-4c88-b1fd-f228e500f952" />
+
 
 <H3>Results:</H3>
 Thus, an ANN with MLP is constructed and trained to predict the heart attack using python.
